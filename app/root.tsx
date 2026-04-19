@@ -17,6 +17,7 @@ import { ThemeProvider } from "./components/ui/ThemeProvider";
 import { auth } from "~/lib/auth.server";
 import { Navbar } from "~/components/ui/Navbar";
 import { MarketingFooter } from "~/components/ui/MarketingFooter";
+import NotFound from "./NotFound";
 import type { User } from "better-auth";
 
 export const links = () => [
@@ -116,27 +117,39 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: { error: Error }) {
+  // For 404 errors, render the beautiful NotFound component
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return (
+      <Layout>
+        <NotFound />
+      </Layout>
+    );
+  }
+
+  // For other errors, show the error details
   let message = "Oops!";
   let details = "An unexpected error occurred.";
   let stack: string | undefined;
 
   if (isRouteErrorResponse(error)) {
-    message = error.status === 404 ? "404" : "Error";
-    details = error.status === 404 ? "The requested page could not be found." : error.statusText || details;
+    message = `Error ${error.status}`;
+    details = error.statusText || details;
   } else if (process.env.NODE_ENV === "development" && error && error instanceof Error) {
     details = error.message;
     stack = error.stack;
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
-      {stack && (
-        <pre className="w-full p-4 overflow-x-auto">
-          <code>{stack}</code>
-        </pre>
-      )}
-    </main>
+    <Layout>
+      <main className="pt-16 p-4 container mx-auto">
+        <h1 className="text-2xl font-bold mb-4">{message}</h1>
+        <p className="text-lg mb-4">{details}</p>
+        {stack && (
+          <pre className="w-full p-4 overflow-x-auto bg-muted rounded-lg border border-border text-sm">
+            <code>{stack}</code>
+          </pre>
+        )}
+      </main>
+    </Layout>
   );
 }
