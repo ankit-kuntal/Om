@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 <br />
 
@@ -167,3 +168,7 @@ VITE_SUPABASE_ANON_KEY=your_supabase_key
 ## 📜License
 
 <samp> This project is licensed under a dual-license. Refer to [LICENSE](LICENSE.md) for details. The [Remotion license](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md) also applies to the relevant parts of the project. </samp>
+=======
+# Om
+Ai Copilot Video Editor Software
+>>>>>>> ffbd24f5b77462428ea7b60b7b37db58f7737a90
