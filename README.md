@@ -6,7 +6,7 @@
 
 </p>
 <p align="center">A friendly AI powered open-source alternative to Capcut, Canva.<br><samp>
-<a href="https://discord.gg/24Mt5DGcbx"> Discord</a> &nbsp; <a href="https://x.com/trykimu"> Twitter</a> &nbsp; <a href="https://trykimu.com"> Website</a></p>
+<a href="https://discord.gg/24Mt5DGcbx"> Discord</a> &nbsp; <a href="https://x.com/om"> Twitter</a> &nbsp; <a href="https://om.com"> Website</a></p>
 </samp>
 
 ## ✨Features

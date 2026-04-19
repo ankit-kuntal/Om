@@ -11,7 +11,7 @@ const safeEnv = (key: string, fallback?: string): string | undefined => {
 export const getApiBaseUrl = (fastapi: boolean = false, betterauth: boolean = false): string => {
   const nodeEnv = safeEnv("NODE_ENV", "development");
   const isProduction = nodeEnv === "production";
-  const prodDomainHost = safeEnv("PROD_DOMAIN", "trykimu.com") as string;
+  const prodDomainHost = safeEnv("PROD_DOMAIN", "om.com") as string;
 
   // Handle localhost development case
   const protocol = prodDomainHost.includes("localhost") ? "http" : "https";

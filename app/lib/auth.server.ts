@@ -25,7 +25,7 @@ console.log("🔧 GOOGLE_CLIENT_SECRET:", GOOGLE_CLIENT_SECRET ? "SET" : "NOT SE
 console.log("🔧 Note: baseURL will be auto-detected from request headers");
 
 // Build trusted origins from env + sensible defaults
-const prodDomainHost = process.env.PROD_DOMAIN || "trykimu.com";
+const prodDomainHost = process.env.PROD_DOMAIN || "om.com";
 const protocol = prodDomainHost.includes("localhost") ? "http" : "https";
 const defaultTrustedOrigins = [
   // Dev

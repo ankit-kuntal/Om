@@ -53,7 +53,7 @@ const captions: Caption[] = [
     confidence: 0.99,
   },
   {
-    text: ' Kimu',
+    text: ' Om',
     startMs: 1100,
     endMs: 1800,
     timestampMs: 1450,

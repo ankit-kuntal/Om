@@ -19,7 +19,7 @@ export default function Terms() {
             Terms of Service
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">
-            Kimu Terms of Service
+            Om Terms of Service
           </h1>
           <div className="mt-4 flex items-center justify-center gap-4 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1">
@@ -47,13 +47,13 @@ export default function Terms() {
           <div className="text-left mb-8 pb-6 border-b border-border/20">
             <div className="flex items-center justify-center gap-3 mb-3">
               <KimuLogo className="w-6 h-6 text-foreground" />
-              <span className="text-sm font-semibold tracking-tight">Kimu</span>
+              <span className="text-sm font-semibold tracking-tight">Om</span>
             </div>
             <div className="mx-auto max-w-3xl rounded-lg border border-border/30 bg-muted/5 px-4 py-3 text-xs font-mono text-muted-foreground">
               These Terms of Service ("Terms") govern your access to and use of
-              Kimu — a web‑based video editor with AI features and optional
+              Om — a web‑based video editor with AI features and optional
               cloud storage and collaboration. By creating an account or using
-              Kimu, you agree to these Terms.
+              Om, you agree to these Terms.
             </div>
           </div>
 
@@ -67,8 +67,8 @@ export default function Terms() {
                 </h2>
                 <div className="space-y-2 ml-8 text-sm text-muted-foreground">
                   <p>
-                    By accessing or using Kimu, you accept these Terms and our
-                    Privacy Policy. If you don’t agree, do not use Kimu.
+                    By accessing or using Om, you accept these Terms and our
+                    Privacy Policy. If you don’t agree, do not use Om.
                   </p>
                   <p>
                     Where required by law, additional terms may apply (e.g.,
@@ -87,7 +87,7 @@ export default function Terms() {
                   <ul className="list-disc ml-6 space-y-1">
                     <li>
                       You must be at least 13 years old (or the minimum age in
-                      your country) to use Kimu.
+                      your country) to use Om.
                     </li>
                     <li>
                       You are responsible for your account credentials and for
@@ -108,7 +108,7 @@ export default function Terms() {
                 </h2>
                 <div className="space-y-2 ml-8 text-sm text-muted-foreground">
                   <p>
-                    Kimu provides a browser‑based non‑linear video editor,
+                    Om provides a browser‑based non‑linear video editor,
                     AI‑assisted features (e.g., cuts, captions, titles, effects,
                     transitions), and optional cloud projects for storage and
                     collaboration. Features may vary by plan and region, and may
@@ -130,10 +130,10 @@ export default function Terms() {
                 <div className="space-y-2 ml-8 text-sm text-muted-foreground">
                   <p>
                     You retain ownership of the videos, audio, images, text, and
-                    other content you upload or create in Kimu ("User Content").
+                    other content you upload or create in Om ("User Content").
                   </p>
                   <p>
-                    To operate Kimu, you grant us a limited, worldwide,
+                    To operate Om, you grant us a limited, worldwide,
                     non‑exclusive license to host, cache, process, transmit,
                     render, and display your User Content solely to provide and
                     improve the service, including generating previews,
@@ -148,16 +148,16 @@ export default function Terms() {
                 </div>
               </section>
 
-              {/* 5. License to Kimu; Feedback */}
+              {/* 5. License to Om; Feedback */}
               <section>
                 <h2 className="text-2xl font-bold mb-4 pl-2">
-                  5. License to Kimu; Feedback
+                  5. License to Om; Feedback
                 </h2>
                 <div className="space-y-2 ml-8 text-sm text-muted-foreground">
                   <p>
                     We may reproduce and use de‑identified, aggregated metrics
                     for analytics, performance, and reliability purposes. If you
-                    provide suggestions or feedback, you grant Kimu a perpetual,
+                    provide suggestions or feedback, you grant Om a perpetual,
                     irrevocable, royalty‑free license to use it without
                     restriction.
                   </p>
@@ -303,7 +303,7 @@ export default function Terms() {
                 </h2>
                 <div className="space-y-2 ml-8 text-sm text-muted-foreground">
                   <p>
-                    Kimu, including its UI, code, and design elements, is owned
+                    Om, including its UI, code, and design elements, is owned
                     by us or our licensors and is protected by intellectual
                     property laws. Except for rights expressly granted, no
                     rights are transferred to you.
@@ -318,7 +318,7 @@ export default function Terms() {
                 </h2>
                 <div className="space-y-2 ml-8 text-sm text-muted-foreground">
                   <p>
-                    Kimu may integrate or link to third‑party services (e.g.,
+                    Om may integrate or link to third‑party services (e.g.,
                     storage, hosting, analytics, AI providers). Your use of
                     those services is subject to their terms and privacy
                     policies. We are not responsible for third‑party services.
@@ -333,7 +333,7 @@ export default function Terms() {
                 </h2>
                 <div className="space-y-2 ml-8 text-sm text-muted-foreground">
                   <p>
-                    Kimu is provided on an “as is” and “as available” basis
+                    Om is provided on an “as is” and “as available” basis
                     without warranties of any kind, express or implied,
                     including merchantability, fitness for a particular purpose,
                     and non‑infringement. We do not guarantee uninterrupted or
@@ -349,7 +349,7 @@ export default function Terms() {
                 </h2>
                 <div className="space-y-2 ml-8 text-sm text-muted-foreground">
                   <p>
-                    To the maximum extent permitted by law, Kimu and its
+                    To the maximum extent permitted by law, Om and its
                     affiliates will not be liable for any indirect, incidental,
                     special, consequential, exemplary, or punitive damages, or
                     for lost profits, data, or goodwill. Our total liability for
@@ -367,9 +367,9 @@ export default function Terms() {
                 </h2>
                 <div className="space-y-2 ml-8 text-sm text-muted-foreground">
                   <p>
-                    You agree to indemnify and hold Kimu harmless from any
+                    You agree to indemnify and hold Om harmless from any
                     claims, damages, liabilities, and expenses (including
-                    reasonable attorney fees) arising from your use of Kimu,
+                    reasonable attorney fees) arising from your use of Om,
                     your User Content, or your violation of these Terms or
                     applicable law.
                   </p>
@@ -384,7 +384,7 @@ export default function Terms() {
                 <div className="space-y-2 ml-8 text-sm text-muted-foreground">
                   <p>
                     These Terms are governed by the laws applicable in the place
-                    where Kimu is organized and operates, without regard to
+                    where Om is organized and operates, without regard to
                     conflict‑of‑laws rules. Where required, mandatory consumer
                     protection laws in your country of residence remain
                     unaffected. Courts in that jurisdiction will have exclusive
@@ -402,7 +402,7 @@ export default function Terms() {
                   <p>
                     We may update these Terms from time to time. When we do, we
                     will post an updated version and effective date. Your
-                    continued use of Kimu after changes become effective
+                    continued use of Om after changes become effective
                     constitutes acceptance.
                   </p>
                 </div>
@@ -435,9 +435,9 @@ export default function Terms() {
             <a
               href="/"
               className="inline-flex items-center gap-2 hover:underline font-medium"
-              title="Back to Kimu"
+              title="Back to Om"
             >
-              <KimuLogo className="w-4 h-4" /> Return to Kimu
+              <KimuLogo className="w-4 h-4" /> Return to Om
             </a>
           </div>
         </div>

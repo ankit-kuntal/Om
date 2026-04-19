@@ -102,7 +102,7 @@ export default function LoginPage() {
             </div>
           </div>
           <h1 className="mt-6 text-lg font-semibold tracking-tight">
-            Welcome to Kimu
+            Welcome to Om
           </h1>
           <p className="mt-1 text-xs text-muted-foreground">
             Cinematic editing, reimagined.

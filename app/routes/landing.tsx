@@ -130,7 +130,7 @@ export default function Landing() {
 
     const fetchGitHubStars = async () => {
       try {
-        const res = await fetch("https://api.github.com/repos/trykimu/videoeditor");
+        const res = await fetch("https://api.github.com/repos/om/videoeditor");
         const data = await res.json();
         setGitHubStars(data.stargazers_count || 0);
       } catch (error) {
@@ -156,8 +156,8 @@ export default function Landing() {
         </>
       ),
       desc: "A new way to edit. Effortless, playful, and powerful.",
-      subtext: "Creators save time while Kimu handles the heavy lifting.",
-      subtext2: "For creators who'd rather be creating. If editing drains you — Kimu gives your time back.",
+      subtext: "Creators save time while Om handles the heavy lifting.",
+      subtext2: "For creators who'd rather be creating. If editing drains you — Om gives your time back.",
       badges: ["AI-Powered", "Instant Preview", "Creator DNA"],
       start: 0,
       duration: 30,
@@ -221,7 +221,7 @@ export default function Landing() {
         </>
       ),
       desc: "Smart suggestions that learn your style and automate repetitive tasks.",
-      subtext: "Kimu Copilot helps you edit faster with smart, context-aware suggestions.",
+      subtext: "Om Copilot helps you edit faster with smart, context-aware suggestions.",
       subtext2: "Automate the boring, focus on the magic.",
       badges: ["AI Copilot", "Smart Suggestions", "Automation"],
       start: 90,
@@ -263,7 +263,7 @@ export default function Landing() {
         </>
       ),
       desc: "Transform raw footage into polished stories with one-click magic.",
-      subtext: "Let Kimu handle the technicals while you focus on the vibe.",
+      subtext: "Let Om handle the technicals while you focus on the vibe.",
       subtext2: "One-click story magic for creators.",
       badges: ["Vibe Engine", "One-click Magic", "Story Polishing"],
       start: 154,
@@ -378,7 +378,7 @@ export default function Landing() {
     {
       id: 1,
       isUser: false,
-      content: "Hi! I'm Kimu Copilot. How can I help you edit your video today?",
+      content: "Hi! I'm Om Copilot. How can I help you edit your video today?",
       timestamp: new Date(),
     },
     {
@@ -475,7 +475,7 @@ export default function Landing() {
                 whileTap={{ scale: 0.95 }}>
                 <KimuLogo className="w-16 h-16 text-foreground" />
               </motion.div>
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground">Kimu</h1>
+              <h1 className="text-4xl md:text-5xl font-bold text-foreground">Om</h1>
             </motion.div>
             <div className="mt-4 max-w-4xl">
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-foreground">
@@ -487,7 +487,7 @@ export default function Landing() {
                 </span>
               </h2>
               <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-2xl">
-                Kimu is a playful, zero‑latency video editor with an AI copilot. Create, upload and edit at the speed of
+                Om is a playful, zero‑latency video editor with an AI copilot. Create, upload and edit at the speed of
                 thought.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -522,7 +522,7 @@ export default function Landing() {
                 <div className="h-12 bg-muted/10 border-b border-border/20 hidden sm:flex items-center px-6 text-sm relative z-10">
                   <div className="flex items-center gap-2 mr-8">
                     <KimuLogo className="w-5 h-5 text-foreground" />
-                    <span className="font-medium">Kimu Studio</span>
+                    <span className="font-medium">Om Studio</span>
                   </div>
 
                   <div className="flex items-center gap-6 text-muted-foreground text-xs">
@@ -877,7 +877,7 @@ export default function Landing() {
                           </motion.div>
                         )}
                         <p className="text-xs leading-relaxed mt-3 text-white/20 relative z-20">
-                          Get notified when Kimu launches. No spam, just updates on the future of video editing.
+                          Get notified when Om launches. No spam, just updates on the future of video editing.
                         </p>
                       </div>
                     </div>
@@ -885,7 +885,7 @@ export default function Landing() {
                     {/* Copilot Chat Card: pin input to bottom, messages scroll above */}
                     <div className="bg-background/25 backdrop-blur-sm border border-border/20 rounded-xl p-1 shadow-md flex flex-col flex-1 w-full opacity-25 relative overflow-hidden">
                       <div className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                        <Bot className="h-4 w-4 text-muted-foreground" /> Kimu Copilot
+                        <Bot className="h-4 w-4 text-muted-foreground" /> Om Copilot
                       </div>
                       <div
                         className="flex-1 overflow-y-auto space-y-3 pr-1 mb-2"
@@ -908,7 +908,7 @@ export default function Landing() {
                         className="flex items-center gap-2 pt-2 border-t border-border/20 bg-background/80 absolute left-0 right-0 bottom-0 p-3"
                         style={{ zIndex: 2 }}>
                         <textarea
-                          placeholder="Ask Kimu..."
+                          placeholder="Ask Om..."
                           className="flex-1 rounded-lg border border-border/60 bg-background px-3 pt-2.5 pb-1 text-xs placeholder:text-muted-foreground/90 focus:outline-none transition-all duration-200 shadow-sm resize-none min-h-8 max-h-20 leading-relaxed"
                           rows={1}
                           disabled
@@ -1046,7 +1046,7 @@ export default function Landing() {
             {/* Left: cleaner mock plugin window */}
             <div className="rounded-2xl border border-border/20 bg-background p-0 overflow-hidden relative">
               <div className="h-10 border-b border-border/20 flex items-center px-4 gap-3">
-                <div className="text-xs text-muted-foreground">Kimu • Plugins</div>
+                <div className="text-xs text-muted-foreground">Om • Plugins</div>
               </div>
               {/* content */}
               <div className="grid sm:grid-cols-2">
@@ -1129,7 +1129,7 @@ export default function Landing() {
                 <h3 className="text-2xl font-bold text-foreground">Plugin ecosystem</h3>
               </div>
               <p className="text-muted-foreground mb-6 max-w-prose">
-                Extend Kimu without forking the editor. Install community plugins or build your own for effects,
+                Extend Om without forking the editor. Install community plugins or build your own for effects,
                 automations, and export pipelines — powered by a simple, sandboxed API.
               </p>
               <div className="grid sm:grid-cols-3 gap-4">
@@ -1196,7 +1196,7 @@ export default function Landing() {
               <div className="relative h-72 [transform:perspective(1200px)_rotateX(12deg)_rotateY(-6deg)]">
                 {/* Toolbar */}
                 <div className="h-10 flex items-center justify-between px-4 rounded-md border border-border/30 bg-black/40 shadow-sm mb-4">
-                  <div className="text-[11px] text-muted-foreground">🎬 Teaser.mp4 • Project Kimu</div>
+                  <div className="text-[11px] text-muted-foreground">🎬 Teaser.mp4 • Project Om</div>
                   <div className="flex items-center gap-3 text-[11px]">
                     <span className="h-2 w-2 rounded-full bg-emerald-400 animate-[pulse_2s_ease-in-out_infinite]" />
                     <span className="text-muted-foreground">synced</span>
@@ -1345,7 +1345,7 @@ export default function Landing() {
               <Button className="bg-foreground text-background hover:bg-foreground/90">Start editing</Button>
             </Link>
             <a
-              href="https://github.com/trykimu/videoeditor"
+              href="https://github.com/om/videoeditor"
               target="_blank"
               rel="noreferrer"
               className="text-sm underline text-muted-foreground hover:text-foreground">
@@ -1428,7 +1428,7 @@ function MobileTimelinePlayground({ timelineAssets, handleLogoClick, logoSpinnin
           <div onClick={handleLogoClick} className="cursor-pointer select-none" style={{ display: "inline-block" }}>
             <KimuLogo className={`w-10 h-10 text-foreground ${logoSpinning ? "animate-spin" : ""}`} />
           </div>
-          <span className="text-lg font-bold text-foreground">Kimu Editor</span>
+          <span className="text-lg font-bold text-foreground">Om Editor</span>
         </div>
         {/* Animated Feature Preview */}
         <div className="flex flex-col items-start gap-1">
@@ -1490,7 +1490,7 @@ function MobileTimelinePlayground({ timelineAssets, handleLogoClick, logoSpinnin
           <div className={`h-2 bg-blue-500 rounded transition-all duration-700 ${exporting ? "w-full" : "w-0"}`} />
         </div>
         <p className="text-xs text-muted-foreground text-left mt-1">
-          Get notified when Kimu launches. No spam, just creative updates.
+          Get notified when Om launches. No spam, just creative updates.
         </p>
       </div>
     </div>
@@ -1585,7 +1585,7 @@ function MobileVideoEditorPreview({
               <div className="h-8 bg-muted/10 border-b border-border/20 flex items-center px-4">
                 <div className="flex items-center gap-2">
                   <KimuLogo className="w-4 h-4 text-foreground" />
-                  <span className="text-xs font-semibold text-foreground">Kimu Studio</span>
+                  <span className="text-xs font-semibold text-foreground">Om Studio</span>
                 </div>
                 <div className="flex-1" />
                 <div className="flex items-center gap-3 text-xs text-muted-foreground">
@@ -1803,7 +1803,7 @@ function MobileVideoEditorPreview({
                 </motion.div>
               )}
               <p className="text-xs leading-relaxed mt-3 text-white/20">
-                Get notified when Kimu launches. No spam, just updates on the future of video editing.
+                Get notified when Om launches. No spam, just updates on the future of video editing.
               </p>
             </div>
           </div>

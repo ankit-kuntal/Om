@@ -68,7 +68,7 @@ export function MarketingFooter() {
             <h3 className="font-semibold mb-3 uppercase">The Good</h3>
             <ul className="space-y-2 text-sm">
               <li><a href="/" className="hover:underline">Home</a></li>
-              <li><a href="http://deepwiki.com/trykimu/videoeditor/" target="_blank" rel="noreferrer" className="hover:underline">Docs</a></li>
+              <li><a href="http://deepwiki.com/om/videoeditor/" target="_blank" rel="noreferrer" className="hover:underline">Docs</a></li>
               <li>
                 <div className="inline-flex items-center gap-2">
                   <span>Plugins</span>
@@ -91,16 +91,16 @@ export function MarketingFooter() {
           <div className="md:col-start-11 md:col-span-2">
             <h3 className="font-semibold mb-3 uppercase">The Cool</h3>
             <ul className="space-y-2 text-sm">
-              <li><a href="https://twitter.com/trykimu" target="_blank" rel="noreferrer" className="hover:underline">X</a></li>
-              <li><a href="https://github.com/trykimu/videoeditor" target="_blank" rel="noreferrer" className="hover:underline">GitHub</a></li>
+              <li><a href="https://twitter.com/om" target="_blank" rel="noreferrer" className="hover:underline">X</a></li>
+              <li><a href="https://github.com/om/videoeditor" target="_blank" rel="noreferrer" className="hover:underline">GitHub</a></li>
               <li><a href="https://discord.gg/24Mt5DGcbx" target="_blank" rel="noreferrer" className="hover:underline">Discord</a></li>
             </ul>
           </div>
         </footer>
 
-        {/* Big KIMU wordmark pinned to the very bottom */}
+        {/* Big OM wordmark pinned to the very bottom */}
         <div className="absolute bottom-0 left-0 right-0 flex justify-center pointer-events-none z-0">
-          <h1 className="text-[16vw] md:text-[18vw] font-extrabold leading-none text-black/10 select-none tracking-tight">TRYKIMU</h1>
+          <h1 className="text-[16vw] md:text-[18vw] font-extrabold leading-none text-black/10 select-none tracking-tight">OM</h1>
         </div>
       </div>
     </div>

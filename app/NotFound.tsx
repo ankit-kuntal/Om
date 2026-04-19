@@ -485,7 +485,7 @@ export default function NotFound(): React.ReactElement {
             <div className="flex flex-col flex-1 min-w-0">
               <div className="flex items-baseline gap-2 mb-1">
                 <span className="text-sm font-semibold text-foreground">
-                  Kimu
+                  Om
                 </span>
                 <div className="w-1.5 h-1.5 bg-green-500 rounded-full" />
               </div>
@@ -614,7 +614,7 @@ export default function NotFound(): React.ReactElement {
                   />
                   <div className="flex items-center gap-2 relative z-10">
                     <MessageCircle className="w-4 h-4" />
-                    <span>Start Creating with Kimu</span>
+                    <span>Start Creating with Om</span>
                     <ArrowRight className="w-4 h-4" />
                   </div>
                 </Button>

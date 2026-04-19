@@ -18,7 +18,7 @@ export function Navbar({ showBrand = true }: NavbarProps) {
     const fetchGitHubStars = async () => {
       try {
         const res = await fetch(
-          "https://api.github.com/repos/trykimu/videoeditor"
+          "https://api.github.com/repos/om/videoeditor"
         );
         const data = await res.json();
         setGitHubStars(data.stargazers_count || 0);
@@ -75,7 +75,7 @@ export function Navbar({ showBrand = true }: NavbarProps) {
                       delay: 0.2,
                     }}
                   >
-                    Kimu
+                    Om
                   </motion.span>
                 )}
               </AnimatePresence>
@@ -85,7 +85,7 @@ export function Navbar({ showBrand = true }: NavbarProps) {
           {/* Center navigation - will stay fixed */}
           <nav className="hidden md:flex items-center gap-5 text-sm text-muted-foreground">
             <a
-              href="http://deepwiki.com/trykimu/videoeditor/"
+              href="http://deepwiki.com/om/videoeditor/"
               target="_blank"
               rel="noreferrer"
               className="hover:text-foreground transition-colors"
@@ -109,7 +109,7 @@ export function Navbar({ showBrand = true }: NavbarProps) {
           {/* Right side actions */}
           <div className="flex items-center gap-3">
             <a
-              href="https://github.com/trykimu/videoeditor"
+              href="https://github.com/om/videoeditor"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg border border-border/30 bg-muted/20 px-2 py-1 text-xs text-muted-foreground hover:text-foreground hover:bg-muted/30 transition-colors"
@@ -118,7 +118,7 @@ export function Navbar({ showBrand = true }: NavbarProps) {
               <span>{gitHubStars}</span>
             </a>
             <a
-              href="https://twitter.com/trykimu"
+              href="https://twitter.com/om"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-foreground transition-colors"

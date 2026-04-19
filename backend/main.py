@@ -272,7 +272,7 @@ async def process_ai_message(request: Message) -> FunctionCallResponse:
 
         response = gemini_api.models.generate_content(
              model="gemini-2.5-flash",
-             contents=f"""You are Kimu, an AI assistant inside a video editor.
+             contents=f"""You are Om, an AI assistant inside a video editor.
 
             You will return a JSON object with either:
             - function_call: {{"function_name": string, "arguments": object}}  [V2 universal schema]

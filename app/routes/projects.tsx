@@ -235,7 +235,7 @@ export default function Projects() {
   useEffect(() => {
     const fetchStars = async () => {
       try {
-        const res = await fetch("https://api.github.com/repos/trykimu/videoeditor");
+        const res = await fetch("https://api.github.com/repos/om/videoeditor");
         if (res.ok) {
           const data = await res.json();
           setStarCount(typeof data.stargazers_count === "number" ? data.stargazers_count : null);
@@ -307,7 +307,7 @@ export default function Projects() {
       <header className="h-10 sm:h-12 border-b border-border/50 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 flex items-center justify-between px-3 sm:px-6">
         <div className="flex items-center gap-2 min-w-0">
           <KimuLogo className="h-5 w-5 shrink-0" />
-          <span className="text-sm font-medium truncate">Kimu Studio</span>
+          <span className="text-sm font-medium truncate">Om Studio</span>
         </div>
         <div className="flex items-center gap-2">
           {user && (
@@ -520,7 +520,7 @@ export default function Projects() {
           </ADFooter>
         </AlertDialogContent>
       </AlertDialog>
-      {/* Playful Kimu mascot: gentle float in the corner; spin with chime on click */}
+      {/* Playful Om mascot: gentle float in the corner; spin with chime on click */}
       <style>{`@keyframes kimu-float { 0%{transform:translateY(0)} 50%{transform:translateY(-6px)} 100%{transform:translateY(0)} }
       @keyframes kimu-spin { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }`}</style>
       <div
@@ -566,7 +566,7 @@ export default function Projects() {
             make(783.99, 0.08, 0.22);
             make(987.77, 0.16, 0.18);
           } catch {
-            console.error("Kimu mascot chime failed");
+            console.error("Om mascot chime failed");
           }
         }}>
         <KimuLogo

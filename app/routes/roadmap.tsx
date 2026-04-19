@@ -257,7 +257,7 @@ export default function Roadmap() {
                 <Github className="w-5 h-5" />
               </a>
               <a
-                href="https://twitter.com/trykimu"
+                href="https://twitter.com/om"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-foreground transition-colors"
