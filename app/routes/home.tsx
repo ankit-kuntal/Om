@@ -43,6 +43,7 @@ import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "~/componen
 import { toast } from "sonner";
 import { EditorToolsPalette } from "~/components/editor/EditorToolsPalette";
 import { KeyboardShortcutsDialog } from "~/components/editor/KeyboardShortcutsDialog";
+import { AudioPanel } from "~/components/audio/AudioPanel";
 import { useKeyboardShortcuts } from "~/hooks/useKeyboardShortcuts";
 
 // Hooks
@@ -1129,7 +1130,17 @@ export default function TimelineEditor() {
               {/* Timeline Area */}
               <ResizablePanel defaultSize={35} minSize={25}>
                 <div className="h-full flex flex-col bg-muted/20">
-                  <div className="h-8 border-b border-border/50 bg-muted/30 flex items-center justify-between px-3 shrink-0">
+                  {/* Audio Controls - Collapsible */}
+                  <div className="px-3 pt-2 shrink-0">
+                    <AudioPanel
+                      tracks={timeline.tracks}
+                      onMuteTrack={handleToggleTrackMute}
+                      onSoloTrack={handleToggleTrackSolo}
+                      compact={true}
+                    />
+                  </div>
+
+                  <div className="h-8 border-b border-border/50 bg-muted/30 flex items-center justify-between px-3 shrink-0 mt-1">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-medium">Timeline</span>
                       <Badge variant="outline" className="text-xs h-4 px-1.5 font-mono">
