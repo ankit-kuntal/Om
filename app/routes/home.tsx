@@ -41,6 +41,9 @@ import { Label } from "~/components/ui/label";
 import { Input } from "~/components/ui/input";
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "~/components/ui/resizable";
 import { toast } from "sonner";
+import { EditorToolsPalette } from "~/components/editor/EditorToolsPalette";
+import { KeyboardShortcutsDialog } from "~/components/editor/KeyboardShortcutsDialog";
+import { useKeyboardShortcuts } from "~/hooks/useKeyboardShortcuts";
 
 // Hooks
 import { useTimeline } from "~/hooks/useTimeline";
@@ -111,6 +114,9 @@ export default function TimelineEditor() {
 
   // video player media selection state
   const [selectedItem, setSelectedItem] = useState<string | null>(null);
+
+  // Keyboard shortcuts state
+  const [showShortcutsDialog, setShowShortcutsDialog] = useState(false);
 
   const {
     timeline,
@@ -718,6 +724,59 @@ export default function TimelineEditor() {
     };
   }, []); // Empty dependency array since we're accessing playerRef.current directly
 
+  // Keyboard shortcuts for editing
+  useKeyboardShortcuts([
+    {
+      key: 'z',
+      ctrlKey: true,
+      callback: () => undo(),
+      enabled: canUndo,
+    },
+    {
+      key: 'y',
+      ctrlKey: true,
+      callback: () => redo(),
+      enabled: canRedo,
+    },
+    {
+      key: 's',
+      callback: () => {
+        const scrubberId = selectedScrubberIds[0];
+        if (scrubberId) {
+          handleSplitScrubberAtRuler(rulerPositionPx, scrubberId);
+          toast.success('Clip split at playhead');
+        }
+      },
+      enabled: selectedScrubberIds.length > 0,
+    },
+    {
+      key: 'Delete',
+      callback: () => {
+        const scrubberId = selectedScrubberIds[0];
+        if (scrubberId) {
+          handleRippleDeleteScrubber(scrubberId);
+          toast.success('Clip deleted');
+        }
+      },
+      enabled: selectedScrubberIds.length > 0,
+    },
+    {
+      key: '+',
+      ctrlKey: true,
+      callback: () => handleZoomIn(),
+    },
+    {
+      key: '-',
+      ctrlKey: true,
+      callback: () => handleZoomOut(),
+    },
+    {
+      key: '0',
+      ctrlKey: true,
+      callback: () => handleZoomReset(),
+    },
+  ]);
+
   // Fetch GitHub star count
   useEffect(() => {
     const fetchStarCount = async () => {
@@ -1097,6 +1156,31 @@ export default function TimelineEditor() {
                         title="Redo (Ctrl/Cmd+Shift+Z)">
                         <CornerUpRight className="h-3 w-3" />
                       </Button>
+                      <Separator orientation="vertical" className="h-4 mx-2" />
+                      <EditorToolsPalette
+                        selectedScrubberId={selectedScrubberIds[0] || null}
+                        canUndo={canUndo}
+                        canRedo={canRedo}
+                        onSplit={() => {
+                          const scrubberId = selectedScrubberIds[0];
+                          if (scrubberId) {
+                            handleSplitScrubberAtRuler(rulerPositionPx, scrubberId);
+                            toast.success('Clip split');
+                          }
+                        }}
+                        onDelete={() => {
+                          const scrubberId = selectedScrubberIds[0];
+                          if (scrubberId) {
+                            handleRippleDeleteScrubber(scrubberId);
+                            toast.success('Clip deleted');
+                          }
+                        }}
+                        onUndo={undo}
+                        onRedo={redo}
+                        onZoomIn={handleZoomIn}
+                        onZoomOut={handleZoomOut}
+                        onShowShortcuts={() => setShowShortcutsDialog(true)}
+                      />
                     </div>
                     <div className="flex items-center gap-1">
                       <div className="flex items-center">
@@ -1254,6 +1338,12 @@ export default function TimelineEditor() {
       {!isAuthLoading && !user && (
         <AuthOverlay isLoading={isAuthLoading} isSigningIn={isSigningIn} onSignIn={signInWithGoogle} />
       )}
+
+      {/* Keyboard Shortcuts Dialog */}
+      <KeyboardShortcutsDialog
+        open={showShortcutsDialog}
+        onOpenChange={setShowShortcutsDialog}
+      />
     </div>
   );
 }
