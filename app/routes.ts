@@ -17,6 +17,7 @@ export default [
   route("/api/assets/*", "routes/api.assets.$.tsx"),
   route("/api/storage/*", "routes/api.storage.$.tsx"),
   route("/learn", "routes/learn.tsx"),
+  route("/features", "routes/features.tsx"),
   route("/roadmap", "routes/roadmap.tsx"),
   route("/privacy", "routes/privacy.tsx"),
   route("/terms", "routes/terms.tsx"),

@@ -14,8 +14,11 @@ from datetime import datetime, timedelta
 from schema import FunctionCallResponse, MediaBinItem, TimelineState
 from tools_registry import get_tools_catalog_json
 
-load_dotenv()
+from pathlib import Path
 
+# Load from backend folder first, then fallback to project root folder
+load_dotenv()
+load_dotenv(dotenv_path=Path(__file__).parent.parent / ".env")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 app = FastAPI()

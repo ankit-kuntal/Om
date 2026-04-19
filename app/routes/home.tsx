@@ -57,7 +57,7 @@ import {
   type TrackState,
   type ScrubberState,
 } from "~/components/timeline/types";
-import { useNavigate, useParams, useLocation } from "react-router";
+import { Link, useNavigate, useParams, useLocation } from "react-router";
 import { ChatBox } from "~/components/chat/ChatBox";
 import { KimuLogo } from "~/components/ui/KimuLogo";
 import { useAuth } from "~/hooks/useAuth";
@@ -122,12 +122,15 @@ export default function TimelineEditor() {
     expandTimeline,
     handleAddTrack,
     handleDeleteTrack,
+    handleToggleTrackMute,
+    handleToggleTrackSolo,
     getAllScrubbers,
     handleUpdateScrubber,
     handleDeleteScrubber,
     handleDeleteScrubbersByMediaBinId,
     handleDropOnTrack,
     handleSplitScrubberAtRuler,
+    handleRippleDeleteScrubber,
     handleZoomIn,
     handleZoomOut,
     handleZoomReset,
@@ -146,6 +149,8 @@ export default function TimelineEditor() {
     canUndo,
     canRedo,
     snapshotTimeline,
+    setTimelineDurationSeconds,
+    fitTimelineToContent,
   } = useTimeline();
 
   const {
@@ -520,6 +525,19 @@ export default function TimelineEditor() {
     handleAddTrack();
   }, [handleAddTrack]);
 
+  const handleSetTimelinePreset = useCallback(
+    (seconds: number) => {
+      setTimelineDurationSeconds(seconds);
+      toast.success(`Timeline ready for ${Math.round(seconds / 60)} minute workflow`);
+    },
+    [setTimelineDurationSeconds],
+  );
+
+  const handleFitTimelineClick = useCallback(() => {
+    fitTimelineToContent();
+    toast.success("Timeline fitted to current content");
+  }, [fitTimelineToContent]);
+
   // Handler for multi-selection with Ctrl+click support
   const handleSelectScrubber = useCallback((scrubberId: string | null, ctrlKey: boolean = false) => {
     if (scrubberId === null) {
@@ -567,6 +585,21 @@ export default function TimelineEditor() {
       toast.success(`Split the selected scrubber at ruler position`);
     }
   }, [handleSplitScrubberAtRuler, rulerPositionPx, selectedScrubberIds, timelineData]);
+
+  const handleRippleDeleteClick = useCallback(() => {
+    if (selectedScrubberIds.length !== 1) {
+      toast.error("Select exactly one clip for ripple delete.");
+      return;
+    }
+    const deleted = handleRippleDeleteScrubber(selectedScrubberIds[0]);
+    if (deleted) {
+      setSelectedScrubberIds([]);
+      setSelectedItem(null);
+      toast.success("Clip removed and timeline closed.");
+    } else {
+      toast.error("Ripple delete failed.");
+    }
+  }, [handleRippleDeleteScrubber, selectedScrubberIds]);
 
   // Handler for grouping selected scrubbers
   const handleGroupSelected = useCallback(() => {
@@ -780,6 +813,13 @@ export default function TimelineEditor() {
           <Button variant="ghost" size="sm" onClick={handleAddMediaClick} className="h-7 px-2 text-xs">
             <Upload className="h-3 w-3 mr-1" />
             Import
+          </Button>
+
+          <Button asChild variant="ghost" size="sm" className="h-7 px-2 text-xs">
+            <Link to="/features">
+              <Star className="h-3 w-3 mr-1" />
+              Features
+            </Link>
           </Button>
 
           <Button
@@ -1036,6 +1076,9 @@ export default function TimelineEditor() {
                       <Badge variant="outline" className="text-xs h-4 px-1.5 font-mono">
                         {Math.round(((durationInFrames || 0) / FPS) * 10) / 10}s
                       </Badge>
+                      <Badge variant="outline" className="text-xs h-4 px-1.5 font-mono">
+                        {Math.round(timelineWidth / getPixelsPerSecond())}s space
+                      </Badge>
                       <Button
                         variant="ghost"
                         size="sm"
@@ -1096,6 +1139,27 @@ export default function TimelineEditor() {
                         <Scissors className="h-3 w-3 mr-1" />
                         Split
                       </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={handleRippleDeleteClick}
+                        className="h-6 px-2 text-xs"
+                        title="Ripple delete selected clip">
+                        Ripple Delete
+                      </Button>
+                      <Separator orientation="vertical" className="h-4 mx-1" />
+                      <Button variant="ghost" size="sm" onClick={() => handleSetTimelinePreset(300)} className="h-6 px-2 text-xs">
+                        5m
+                      </Button>
+                      <Button variant="ghost" size="sm" onClick={() => handleSetTimelinePreset(1800)} className="h-6 px-2 text-xs">
+                        30m
+                      </Button>
+                      <Button variant="ghost" size="sm" onClick={() => handleSetTimelinePreset(3600)} className="h-6 px-2 text-xs">
+                        1h
+                      </Button>
+                      <Button variant="ghost" size="sm" onClick={handleFitTimelineClick} className="h-6 px-2 text-xs">
+                        Fit
+                      </Button>
                       <Separator orientation="vertical" className="h-4 mx-1" />
                       <Button variant="ghost" size="sm" onClick={handleLogTimelineData} className="h-6 px-2 text-xs">
                         <Settings className="h-3 w-3 mr-1" />
@@ -1121,6 +1185,8 @@ export default function TimelineEditor() {
                     containerRef={containerRef}
                     onScroll={handleScrollCallback}
                     onDeleteTrack={handleDeleteTrack}
+                    onToggleTrackMute={handleToggleTrackMute}
+                    onToggleTrackSolo={handleToggleTrackSolo}
                     onUpdateScrubber={handleUpdateScrubberWithLocking}
                     onDeleteScrubber={handleDeleteScrubber}
                     onDropOnTrack={handleDropOnTrack}

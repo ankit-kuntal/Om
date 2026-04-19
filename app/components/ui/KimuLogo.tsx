@@ -7,8 +7,8 @@ interface KimuLogoProps extends React.SVGProps<SVGSVGElement> {
 }
 
 export const KimuLogo: React.FC<KimuLogoProps> = ({
-  color = "#ffffff", // New Default Black Body
-  eyeColor = "#000000", // Keep Pure White for contrast
+  color = "currentColor",
+  eyeColor = "rgb(var(--background))",
   className = "",
   animated = false,
   style,

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback, useEffect } from "react";
-import { DEFAULT_TRACK_HEIGHT, type ScrubberState, type Transition } from "./types";
+import { DEFAULT_TRACK_HEIGHT, FPS, type ScrubberState, type Transition } from "./types";
 import { Trash2, Group, Ungroup, Archive } from "lucide-react";
 
 // something something for the css not gonna bother with it for now
@@ -63,6 +63,9 @@ export const Scrubber: React.FC<ScrubberProps> = ({
   }>({ visible: false, x: 0, y: 0 });
 
   const MINIMUM_WIDTH = 20;
+  const fullDurationFrames = scrubber.durationInSeconds
+    ? Math.max(1, Math.round(scrubber.durationInSeconds * FPS))
+    : null;
 
   // Get snap points (scrubber edges and grid marks)
   const getSnapPoints = useCallback(
@@ -115,11 +118,6 @@ export const Scrubber: React.FC<ScrubberProps> = ({
       // Select the scrubber when clicked
       if (onSelect) {
         onSelect(scrubber.id, e.ctrlKey);
-      }
-
-      // Prevent resizing for video and audio media
-      if ((mode === "resize-left" || mode === "resize-right") && (scrubber.mediaType === "video" || scrubber.mediaType === "audio")) {
-        return;
       }
 
       if (mode === "drag") {
@@ -210,7 +208,33 @@ export const Scrubber: React.FC<ScrubberProps> = ({
             newWidth = timelineWidth - newLeft;
           }
 
-          const newScrubber = { ...scrubber, left: newLeft, width: newWidth };
+          let nextTrimBefore = scrubber.trimBefore;
+          let nextTrimAfter = scrubber.trimAfter;
+
+          if ((scrubber.mediaType === "video" || scrubber.mediaType === "audio") && fullDurationFrames) {
+            const currentTrimBefore = scrubber.trimBefore || 0;
+            const currentTrimAfter = scrubber.trimAfter || 0;
+            const frameDelta = Math.round(((newLeft - dragStateRef.current.startLeft) / pixelsPerSecond) * FPS);
+            const maxTrimBefore = Math.max(0, fullDurationFrames - currentTrimAfter - 1);
+            const clampedTrimBefore = Math.max(0, Math.min(maxTrimBefore, currentTrimBefore + frameDelta));
+            newLeft =
+              dragStateRef.current.startLeft +
+              ((clampedTrimBefore - currentTrimBefore) / FPS) * pixelsPerSecond;
+            newWidth =
+              dragStateRef.current.startLeft +
+              dragStateRef.current.startWidth -
+              newLeft;
+            nextTrimBefore = clampedTrimBefore;
+            nextTrimAfter = currentTrimAfter;
+          }
+
+          const newScrubber = {
+            ...scrubber,
+            left: newLeft,
+            width: newWidth,
+            trimBefore: nextTrimBefore,
+            trimAfter: nextTrimAfter,
+          };
           onUpdate(newScrubber);
         } else if (resizeMode === "right") {
           let newWidth = dragStateRef.current.startWidth + deltaX;
@@ -236,7 +260,32 @@ export const Scrubber: React.FC<ScrubberProps> = ({
             }
           }
 
-          const newScrubber = { ...scrubber, width: newWidth };
+          let nextTrimBefore = scrubber.trimBefore;
+          let nextTrimAfter = scrubber.trimAfter;
+
+          if ((scrubber.mediaType === "video" || scrubber.mediaType === "audio") && fullDurationFrames) {
+            const currentTrimBefore = scrubber.trimBefore || 0;
+            const currentTrimAfter = scrubber.trimAfter || 0;
+            const widthDeltaFrames = Math.round(((newWidth - dragStateRef.current.startWidth) / pixelsPerSecond) * FPS);
+            const minTrimAfter = 0;
+            const maxTrimAfter = Math.max(0, fullDurationFrames - currentTrimBefore - 1);
+            const clampedTrimAfter = Math.max(
+              minTrimAfter,
+              Math.min(maxTrimAfter, currentTrimAfter - widthDeltaFrames),
+            );
+            newWidth =
+              ((fullDurationFrames - currentTrimBefore - clampedTrimAfter) / FPS) *
+              pixelsPerSecond;
+            nextTrimBefore = currentTrimBefore;
+            nextTrimAfter = clampedTrimAfter;
+          }
+
+          const newScrubber = {
+            ...scrubber,
+            width: newWidth,
+            trimBefore: nextTrimBefore,
+            trimAfter: nextTrimAfter,
+          };
           onUpdate(newScrubber);
         }
       }
@@ -252,6 +301,8 @@ export const Scrubber: React.FC<ScrubberProps> = ({
       containerRef,
       findSnapPoint,
       trackCount,
+      fullDurationFrames,
+      pixelsPerSecond,
     ]
   );
 

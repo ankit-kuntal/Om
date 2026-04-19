@@ -68,6 +68,7 @@ export function MarketingFooter() {
             <h3 className="font-semibold mb-3 uppercase">The Good</h3>
             <ul className="space-y-2 text-sm">
               <li><a href="/" className="hover:underline">Home</a></li>
+              <li><a href="/features" className="hover:underline">Features</a></li>
               <li><a href="http://deepwiki.com/om/videoeditor/" target="_blank" rel="noreferrer" className="hover:underline">Docs</a></li>
               <li>
                 <div className="inline-flex items-center gap-2">
@@ -98,10 +99,7 @@ export function MarketingFooter() {
           </div>
         </footer>
 
-        {/* Big OM wordmark pinned to the very bottom */}
-        <div className="absolute bottom-0 left-0 right-0 flex justify-center pointer-events-none z-0">
-          <h1 className="text-[16vw] md:text-[18vw] font-extrabold leading-none text-black/10 select-none tracking-tight">OM</h1>
-        </div>
+
       </div>
     </div>
   );

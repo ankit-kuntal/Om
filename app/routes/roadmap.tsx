@@ -3,6 +3,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { KimuLogo } from "../components/ui/KimuLogo";
 import { Link } from "react-router";
+import { featureBlueprint } from "~/lib/feature-blueprint";
 import {
   Github,
   Twitter,
@@ -333,6 +334,48 @@ export default function Roadmap() {
             color="bg-pink-500"
             delay={0.4}
           />
+        </div>
+
+        <div className="mt-20">
+          <div className="text-center mb-10">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
+              Om Feature Blueprint
+            </h2>
+            <p className="text-sm text-muted-foreground max-w-3xl mx-auto">
+              This product spec merges the strongest ideas from Premiere Pro,
+              DaVinci Resolve, and modern AI editors into a single direction
+              for Om. It is a planning view, not a claim that every capability
+              already exists in the app.
+            </p>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {featureBlueprint.map((category, index) => (
+              <motion.div
+                key={category.title}
+                className="rounded-2xl border border-border/20 bg-muted/10 p-6"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+              >
+                <h3 className="text-lg font-semibold text-foreground">
+                  {category.title}
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {category.subtitle}
+                </p>
+                <ul className="mt-4 space-y-2 text-sm text-foreground/90">
+                  {category.items.map((item) => (
+                    <li key={item.name} className="flex gap-2">
+                      <span className="mt-1 h-1.5 w-1.5 rounded-full bg-foreground/60 shrink-0" />
+                      <span>{item.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </div>

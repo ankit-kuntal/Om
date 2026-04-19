@@ -61,6 +61,9 @@ export function TimelineComposition({
     : (getPixelsPerSecond as () => number)();
   // Get all transitions from timelineData
   const allTransitions = timelineData[0].transitions;
+  const soloTrackIds = new Set(timeline.tracks.filter((track) => track.solo).map((track) => track.id));
+  const hasSoloTracks = soloTrackIds.size > 0;
+  const mutedTrackIds = new Set(timeline.tracks.filter((track) => track.muted).map((track) => track.id));
 
   // Step 1: Group scrubbers by trackIndex
   const trackGroups: {
@@ -72,6 +75,10 @@ export function TimelineComposition({
 
   for (const timelineItem of timelineData) {
     for (const scrubber of timelineItem.scrubbers) {
+      const track = timeline.tracks[scrubber.trackIndex];
+      if (!track) continue;
+      if (hasSoloTracks && !soloTrackIds.has(track.id)) continue;
+      if (!hasSoloTracks && mutedTrackIds.has(track.id)) continue;
       if (!trackGroups[scrubber.trackIndex]) {
         trackGroups[scrubber.trackIndex] = [];
       }

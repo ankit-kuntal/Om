@@ -69,6 +69,8 @@ export interface ScrubberState extends MediaBinItem {
 // state of the track in the timeline
 export interface TrackState {
   id: string;
+  muted?: boolean;
+  solo?: boolean;
   scrubbers: ScrubberState[];
   transitions: Transition[]; // Transitions between scrubbers on this track
 }

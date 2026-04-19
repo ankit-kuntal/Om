@@ -45,18 +45,22 @@ const trustedOrigins = Array.from(new Set([...defaultTrustedOrigins, ...envTrust
 
 export const auth = betterAuth({
   basePath: "/api/auth",
-  // Force baseURL in development so Google gets the correct redirect_uri
-  baseURL: process.env.AUTH_BASE_URL || (process.env.NODE_ENV === "development" ? "http://localhost:5173" : undefined),
+  // In development, we can often rely on auto-detection from request headers.
+  // We only force it if AUTH_BASE_URL is explicitly provided.
+  baseURL: process.env.AUTH_BASE_URL,
   // Trust proxy headers to detect HTTPS for secure cookies
   trustProxy: process.env.NODE_ENV === "production",
-  // Let Better Auth auto-detect baseURL from the request
   database: new Pool({
     connectionString,
     ssl: connectionString.includes("supabase.co")
-      ? { rejectUnauthorized: false } // Supabase uses certificates that may not be trusted by Node.js
+      ? { rejectUnauthorized: false }
       : process.env.NODE_ENV === "production"
         ? { rejectUnauthorized: true }
         : { rejectUnauthorized: false },
+    // Add connection pool optimizations
+    max: 20,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 2000,
   }),
 
   // Add debugging and callback configuration

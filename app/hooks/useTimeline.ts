@@ -19,10 +19,10 @@ export const useTimeline = () => {
   const [timeline, setTimeline] = useState<TimelineState>({
     // id: "main",
     tracks: [
-      { id: "track-1", scrubbers: [], transitions: [] },
-      { id: "track-2", scrubbers: [], transitions: [] },
-      { id: "track-3", scrubbers: [], transitions: [] },
-      { id: "track-4", scrubbers: [], transitions: [] },
+      { id: "track-1", muted: false, solo: false, scrubbers: [], transitions: [] },
+      { id: "track-2", muted: false, solo: false, scrubbers: [], transitions: [] },
+      { id: "track-3", muted: false, solo: false, scrubbers: [], transitions: [] },
+      { id: "track-4", muted: false, solo: false, scrubbers: [], transitions: [] },
     ],
   });
 
@@ -243,6 +243,8 @@ export const useTimeline = () => {
     snapshotTimeline();
     const newTrack: TrackState = {
       id: generateUUID(),
+      muted: false,
+      solo: false,
       scrubbers: [],
       transitions: [],
     };
@@ -261,6 +263,46 @@ export const useTimeline = () => {
     },
     [snapshotTimeline],
   );
+
+  const handleToggleTrackMute = useCallback(
+    (trackId: string) => {
+      snapshotTimeline();
+      setTimeline((prev) => ({
+        ...prev,
+        tracks: prev.tracks.map((track) =>
+          track.id === trackId ? { ...track, muted: !track.muted } : track,
+        ),
+      }));
+    },
+    [snapshotTimeline],
+  );
+
+  const handleToggleTrackSolo = useCallback(
+    (trackId: string) => {
+      snapshotTimeline();
+      setTimeline((prev) => ({
+        ...prev,
+        tracks: prev.tracks.map((track) =>
+          track.id === trackId ? { ...track, solo: !track.solo } : track,
+        ),
+      }));
+    },
+    [snapshotTimeline],
+  );
+
+  const setTimelineDurationSeconds = useCallback((seconds: number) => {
+    const safeSeconds = Math.max(10, Math.ceil(seconds));
+    const width = Math.max(2000, Math.ceil(safeSeconds * getPixelsPerSecond()) + EXPANSION_THRESHOLD);
+    setTimelineWidth(width);
+  }, [getPixelsPerSecond]);
+
+  const fitTimelineToContent = useCallback(() => {
+    const furthestRight = timeline.tracks.flatMap((track) => track.scrubbers).reduce((max, scrubber) => {
+      return Math.max(max, scrubber.left + scrubber.width);
+    }, 0);
+    const width = Math.max(2000, Math.ceil(furthestRight + EXPANSION_AMOUNT));
+    setTimelineWidth(width);
+  }, [timeline.tracks]);
 
   const getAllScrubbers = useCallback(() => {
     return timeline.tracks.flatMap((track) => track.scrubbers);
@@ -564,8 +606,13 @@ export const useTimeline = () => {
       }
       widthPx = Math.max(20, widthPx);
 
+      const requiredTimelineWidth = Math.ceil(dropLeftPx + widthPx + EXPANSION_AMOUNT);
+      if (requiredTimelineWidth > timelineWidth) {
+        setTimelineWidth(requiredTimelineWidth);
+      }
+
       const targetTrackIndex = timeline.tracks.findIndex((t) => t.id === trackId);
-      if (targetTrackIndex === -1) return;
+      if (targetTrackIndex === -1) return "";
 
       // For text elements, provide default dimensions if they're 0
       const playerWidth =
@@ -642,8 +689,9 @@ export const useTimeline = () => {
         return handleAddScrubberToTrack(trackId, newScrubber);
       }
     },
-    [
+    [  
       timeline.tracks,
+      timelineWidth,
       handleAddScrubberToTrack,
       getPixelsPerSecond,
       generateNewUUIDsForGroupedScrubbers,
@@ -732,6 +780,61 @@ export const useTimeline = () => {
       return 1; // One scrubber was split
     },
     [timeline, getPixelsPerSecond, snapshotTimeline],
+  );
+
+  const handleRippleDeleteScrubber = useCallback(
+    (scrubberId: string) => {
+      snapshotTimeline();
+      const scrubberTrack = timeline.tracks.find((track) =>
+        track.scrubbers.some((scrubber) => scrubber.id === scrubberId),
+      );
+      const target = scrubberTrack?.scrubbers.find((scrubber) => scrubber.id === scrubberId);
+      if (!scrubberTrack || !target) return false;
+
+      const deletedWidth = target.width;
+      const deletedEnd = target.left + target.width;
+      const connectedTransitionIds = scrubberTrack.transitions
+        .filter((transition) => transition.leftScrubberId === scrubberId || transition.rightScrubberId === scrubberId)
+        .map((transition) => transition.id);
+
+      setTimeline((prev) => ({
+        ...prev,
+        tracks: prev.tracks.map((track) => {
+          if (track.id !== scrubberTrack.id) return track;
+          return {
+            ...track,
+            scrubbers: track.scrubbers
+              .filter((scrubber) => scrubber.id !== scrubberId)
+              .map((scrubber) =>
+                scrubber.left >= deletedEnd
+                  ? {
+                      ...scrubber,
+                      left: Math.max(0, scrubber.left - deletedWidth),
+                      left_transition_id: connectedTransitionIds.includes(scrubber.left_transition_id || "")
+                        ? null
+                        : scrubber.left_transition_id,
+                      right_transition_id: connectedTransitionIds.includes(scrubber.right_transition_id || "")
+                        ? null
+                        : scrubber.right_transition_id,
+                    }
+                  : {
+                      ...scrubber,
+                      left_transition_id: connectedTransitionIds.includes(scrubber.left_transition_id || "")
+                        ? null
+                        : scrubber.left_transition_id,
+                      right_transition_id: connectedTransitionIds.includes(scrubber.right_transition_id || "")
+                        ? null
+                        : scrubber.right_transition_id,
+                    },
+              ),
+            transitions: track.transitions.filter((transition) => !connectedTransitionIds.includes(transition.id)),
+          };
+        }),
+      }));
+
+      return true;
+    },
+    [timeline, snapshotTimeline],
   );
 
   // Transition management functions
@@ -1248,12 +1351,15 @@ export const useTimeline = () => {
 
       // Check if this scrubber is connected to transitions (more than just itself)
       const isConnectedToTransitions = scrubberConnected.length > 1;
+      const originalScrubber = getAllScrubbers().find((s) => s.id === updatedScrubber.id);
+      if (!originalScrubber) return;
+      const isResizeOperation =
+        originalScrubber.width !== updatedScrubber.width ||
+        originalScrubber.trimBefore !== updatedScrubber.trimBefore ||
+        originalScrubber.trimAfter !== updatedScrubber.trimAfter;
 
-      if (isConnectedToTransitions) {
+      if (isConnectedToTransitions && !isResizeOperation) {
         // Handle collision detection for connected scrubbers as a group
-        const originalScrubber = getAllScrubbers().find((s) => s.id === updatedScrubber.id);
-        if (!originalScrubber) return;
-
         const offsetX = updatedScrubber.left - originalScrubber.left;
         const offsetY = updatedScrubber.y - originalScrubber.y;
 
@@ -1312,9 +1418,6 @@ export const useTimeline = () => {
         // If there is a collision, don't move the connected scrubbers (they stay in place)
       } else {
         // Run collision detection for standalone scrubbers
-        const originalScrubber = getAllScrubbers().find((s) => s.id === updatedScrubber.id);
-        if (!originalScrubber) return;
-
         const finalScrubber = handleCollisionDetection(updatedScrubber, originalScrubber, timelineWidth);
         handleUpdateScrubber(finalScrubber);
       }
@@ -1528,6 +1631,10 @@ export const useTimeline = () => {
     expandTimeline,
     handleAddTrack,
     handleDeleteTrack,
+    handleToggleTrackMute,
+    handleToggleTrackSolo,
+    setTimelineDurationSeconds,
+    fitTimelineToContent,
     getAllScrubbers,
     handleUpdateScrubber,
     handleDeleteScrubber,
@@ -1535,6 +1642,7 @@ export const useTimeline = () => {
     handleAddScrubberToTrack,
     handleDropOnTrack,
     handleSplitScrubberAtRuler,
+    handleRippleDeleteScrubber,
     handleZoomIn,
     handleZoomOut,
     handleZoomReset,

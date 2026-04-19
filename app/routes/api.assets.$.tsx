@@ -8,7 +8,7 @@ import path from "path";
 const OUT_DIR = path.resolve("out");
 
 async function requireUserId(request: Request): Promise<string> {
-  // Try Better Auth runtime API first
+  // Try Better Auth runtime API
   try {
     // @ts-ignore - runtime API may not be typed
     const session = await auth.api?.getSession?.({ headers: request.headers });
@@ -18,39 +18,10 @@ async function requireUserId(request: Request): Promise<string> {
     console.error("Failed to get session");
   }
 
-  // Fallback: call /api/auth/session with forwarded cookies
-  const host = request.headers.get("x-forwarded-host") || request.headers.get("host") || "localhost:5173";
-  const proto = request.headers.get("x-forwarded-proto") || (host.includes("localhost") ? "http" : "https");
-  const base = `${proto}://${host}`;
-  const cookie = request.headers.get("cookie") || "";
-  const res = await fetch(`${base}/api/auth/session`, {
-    headers: {
-      Cookie: cookie,
-      Accept: "application/json",
-    },
-    method: "GET",
+  throw new Response(JSON.stringify({ error: "Unauthorized" }), {
+    status: 401,
+    headers: { "Content-Type": "application/json" },
   });
-  if (!res.ok) {
-    throw new Response(JSON.stringify({ error: "Unauthorized" }), {
-      status: 401,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-  const json = await res.json().catch(() => ({}));
-  const uid: string | undefined =
-    json?.user?.id ||
-    json?.user?.userId ||
-    json?.session?.user?.id ||
-    json?.session?.userId ||
-    json?.data?.user?.id ||
-    json?.data?.user?.userId;
-  if (!uid) {
-    throw new Response(JSON.stringify({ error: "Unauthorized" }), {
-      status: 401,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-  return String(uid);
 }
 
 function inferMediaTypeFromName(name: string, fallback: string = "application/octet-stream"): string {
@@ -186,10 +157,26 @@ export async function action({ request }: { request: Request }) {
     const uploadUrl =
       process.env.NODE_ENV === "production" ? "http://backend:8000/upload" : "http://localhost:8000/upload";
 
-    const forwardRes = await fetch(uploadUrl, {
-      method: "POST",
-      body: form,
-    });
+    let forwardRes: Response;
+    try {
+      forwardRes = await fetch(uploadUrl, {
+        method: "POST",
+        body: form,
+      });
+    } catch (error) {
+      console.error("Asset upload proxy failed:", error);
+      return new Response(
+        JSON.stringify({
+          error: "Upload backend unavailable",
+          detail:
+            "Cannot connect to the upload/render service on localhost:8000. Start it with: pnpm dlx tsx app/videorender/videorender.ts",
+        }),
+        {
+          status: 503,
+          headers: { "Content-Type": "application/json" },
+        },
+      );
+    }
 
     if (!forwardRes.ok) {
       const errText = await forwardRes.text().catch(() => "");

@@ -2,9 +2,8 @@ import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { Button } from "~/components/ui/button";
 import { KimuLogo } from "~/components/ui/KimuLogo";
-import { Github, Twitter } from "lucide-react";
-import { TbBrandDiscord } from "react-icons/tb";
 import { motion, AnimatePresence } from "framer-motion";
+import { ModeToggle } from "~/components/ui/ModeToggle";
 
 interface NavbarProps {
   showBrand?: boolean;
@@ -12,23 +11,6 @@ interface NavbarProps {
 
 export function Navbar({ showBrand = true }: NavbarProps) {
   const [spin, setSpin] = useState(false);
-  const [gitHubStars, setGitHubStars] = useState<number>(0);
-
-  useEffect(() => {
-    const fetchGitHubStars = async () => {
-      try {
-        const res = await fetch(
-          "https://api.github.com/repos/om/videoeditor"
-        );
-        const data = await res.json();
-        setGitHubStars(data.stargazers_count || 0);
-      } catch (error) {
-        console.log("Failed to fetch GitHub stars");
-      }
-    };
-
-    fetchGitHubStars();
-  }, []);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
@@ -104,36 +86,17 @@ export function Navbar({ showBrand = true }: NavbarProps) {
             >
               Marketplace
             </Link>
+            <Link
+              to="/features"
+              className="hover:text-foreground transition-colors"
+            >
+              Features
+            </Link>
           </nav>
 
           {/* Right side actions */}
           <div className="flex items-center gap-3">
-            <a
-              href="https://github.com/om/videoeditor"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border/30 bg-muted/20 px-2 py-1 text-xs text-muted-foreground hover:text-foreground hover:bg-muted/30 transition-colors"
-            >
-              <Github className="w-4 h-4" />
-              <span>{gitHubStars}</span>
-            </a>
-            <a
-              href="https://twitter.com/om"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Twitter className="w-4 h-4" />
-            </a>
-            <a
-              href="https://discord.gg/24Mt5DGcbx"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-              title="Join our Discord"
-            >
-              <TbBrandDiscord className="w-4 h-4" />
-            </a>
+            <ModeToggle />
             <Link to="/login">
               <Button
                 size="sm"

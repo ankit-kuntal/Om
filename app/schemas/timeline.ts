@@ -55,6 +55,8 @@ export const ScrubberStateSchema = MediaBinItemSchema.extend({
 
 export const TrackStateSchema = z.object({
   id: z.string(),
+  muted: z.boolean().optional().default(false),
+  solo: z.boolean().optional().default(false),
   scrubbers: z.array(ScrubberStateSchema),
   transitions: z.array(TransitionSchema),
 });

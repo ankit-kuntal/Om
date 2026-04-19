@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Trash2 } from "lucide-react";
+import { Trash2, Volume2, VolumeX } from "lucide-react";
 import { Button } from "~/components/ui/button";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { Scrubber } from "./Scrubber";
@@ -21,6 +21,8 @@ interface TimelineTracksProps {
   containerRef: React.RefObject<HTMLDivElement | null>;
   onScroll: () => void;
   onDeleteTrack: (trackId: string) => void;
+  onToggleTrackMute: (trackId: string) => void;
+  onToggleTrackSolo: (trackId: string) => void;
   onUpdateScrubber: (updatedScrubber: ScrubberState) => void;
   onDeleteScrubber?: (scrubberId: string) => void;
   onBeginScrubberTransform?: () => void;
@@ -45,6 +47,8 @@ export const TimelineTracks: React.FC<TimelineTracksProps> = ({
   containerRef,
   onScroll,
   onDeleteTrack,
+  onToggleTrackMute,
+  onToggleTrackSolo,
   onUpdateScrubber,
   onDeleteScrubber,
   onBeginScrubberTransform,
@@ -119,6 +123,26 @@ export const TimelineTracks: React.FC<TimelineTracksProps> = ({
                 <Trash2 className="h-4 w-4" />
               </Button>
               <span className="text-xs text-foreground font-medium select-none">Track {index + 1}</span>
+              <Button
+                variant={track.muted ? "secondary" : "ghost"}
+                size="sm"
+                onClick={() => onToggleTrackMute(track.id)}
+                className="ml-auto h-6 w-6 p-0 rounded-sm"
+                title={track.muted ? `Unmute Track ${index + 1}` : `Mute Track ${index + 1}`}
+                aria-label={track.muted ? `Unmute Track ${index + 1}` : `Mute Track ${index + 1}`}
+              >
+                {track.muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+              </Button>
+              <Button
+                variant={track.solo ? "secondary" : "ghost"}
+                size="sm"
+                onClick={() => onToggleTrackSolo(track.id)}
+                className="h-6 px-1.5 text-[10px] rounded-sm"
+                title={track.solo ? `Disable Solo on Track ${index + 1}` : `Solo Track ${index + 1}`}
+                aria-label={track.solo ? `Disable Solo on Track ${index + 1}` : `Solo Track ${index + 1}`}
+              >
+                S
+              </Button>
               {/* Track indicator line */}
               <div className="absolute right-0 top-0 bottom-0 w-px bg-border/50" />
             </div>

@@ -35,10 +35,10 @@ export type ProjectStateFile = {
 function defaultTimeline(): TimelineState {
   return {
     tracks: [
-      { id: "track-1", scrubbers: [], transitions: [] },
-      { id: "track-2", scrubbers: [], transitions: [] },
-      { id: "track-3", scrubbers: [], transitions: [] },
-      { id: "track-4", scrubbers: [], transitions: [] },
+      { id: "track-1", muted: false, solo: false, scrubbers: [], transitions: [] },
+      { id: "track-2", muted: false, solo: false, scrubbers: [], transitions: [] },
+      { id: "track-3", muted: false, solo: false, scrubbers: [], transitions: [] },
+      { id: "track-4", muted: false, solo: false, scrubbers: [], transitions: [] },
     ],
   };
 }
